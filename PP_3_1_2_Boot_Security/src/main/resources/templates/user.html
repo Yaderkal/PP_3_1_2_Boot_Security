@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Домашняя страница</title>
@@ -28,7 +29,9 @@
         <aside class="col-md-3 col-lg-2 d-flex">
             <div class="card shadow-sm w-100 d-flex flex-column">
                 <div class="list-group list-group-flush flex-grow-1">
-                    <a class="list-group-item list-group-item-action" th:href="@{/admin}">Admin</a>
+                    <a class="list-group-item list-group-item-action active"
+                       sec:authorize="hasRole('ADMIN')"
+                       th:href="@{/admin}">Admin</a>
                     <a class="list-group-item list-group-item-action active" th:href="@{/user}">User</a>
                 </div>
             </div>
@@ -86,7 +89,7 @@
 
     async function loadProfile() {
         try {
-            const res = await fetch('/user/api');
+            const res = await fetch('/user/api/me');
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const user = await res.json();
 
@@ -112,7 +115,7 @@
         if (!infoEl) return;
 
         try {
-            const res = await fetch('/admin/api/me');
+            const res = await fetch('/user/api/me');
             if (!res.ok) throw new Error('HTTP ' + res.status);
 
             const me = await res.json();

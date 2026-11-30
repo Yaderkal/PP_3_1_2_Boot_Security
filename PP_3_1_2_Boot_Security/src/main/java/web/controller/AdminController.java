@@ -51,7 +51,7 @@ public class AdminController {
     }
 
 
-    @GetMapping("/{id}")
+    @GetMapping("/users/{id}")
     public ResponseEntity<UserDto> getUser(@PathVariable Long id) {
         User user = userService.getUserById(id);
         return user != null
@@ -73,7 +73,7 @@ public class AdminController {
     }
 
 
-    @PutMapping("/{id}")
+    @PutMapping("/users/{id}")
     public ResponseEntity<UserDto> updateUser(@PathVariable Long id,
                                               @RequestBody UserRequest request) {
         Set<Role> roles = new HashSet<>(roleRepository.findAllById(request.roleIds()));
@@ -84,7 +84,7 @@ public class AdminController {
     }
 
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/users/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
         userService.removeUserById(id);
         return ResponseEntity.noContent().build();

@@ -18,10 +18,11 @@ public class UserHomeController {
         this.userRepository = userRepository;
     }
 
-    @GetMapping
+    @GetMapping("/me")
     public UserDto currentUser(Authentication authentication) {
         User user = userRepository.findByMail(authentication.getName())
                 .orElseThrow(() -> new RuntimeException("User not found"));
         return UserDto.from(user);
     }
+
 }
