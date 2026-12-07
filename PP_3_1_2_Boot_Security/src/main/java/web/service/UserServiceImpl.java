@@ -78,6 +78,8 @@ public class UserServiceImpl implements UserService {
         }
         if (roles != null) {
             user.setRoles(roles);
+        } else {
+            throw new EntityNotFoundException("Не найдено ни одной роли у пользователя. Добавьте по крайней мере одну!");
         }
 
         userRepository.save(user);

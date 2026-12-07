@@ -9,6 +9,7 @@ import web.model.User;
 import web.repository.RoleRepository;
 import web.service.UserService;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -40,7 +41,7 @@ public class AdminController {
     @PostMapping("/admin/create")
     public String createUser(@ModelAttribute User user,
                              @RequestParam(value = "roles", required = false) List<Long> roleId) {
-        Set<Role> roles = roleId == null ? Set.of()
+        Set<Role> roles = roleId == null ? Collections.emptySet()
                 : new HashSet<>(roleRepository.findAllById(roleId));
         userService.saveUser(user.getName(), user.getMiddleName(), user.getSurName(),
                 user.getMail(), user.getPassword(), roles);
@@ -57,7 +58,7 @@ public class AdminController {
     @PostMapping("/admin/update")
     public String updateUser(@ModelAttribute User user,
                              @RequestParam(value = "roles", required = false) List<Long> roleId) {
-        Set<Role> roles = roleId == null ? Set.of()
+        Set<Role> roles = roleId == null ? Collections.emptySet()
                 : new HashSet<>(roleRepository.findAllById(roleId));
         userService.updateUser(user.getId(), user.getName(), user.getMiddleName(),
                 user.getSurName(), user.getMail(), user.getPassword(), roles);
