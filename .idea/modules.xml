@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/PP_3_1_2_Boot_Security.iml" filepath="$PROJECT_DIR$/.idea/PP_3_1_2_Boot_Security.iml" />
+      <module fileurl="file://$PROJECT_DIR$/spring-boot_security-demo.iml" filepath="$PROJECT_DIR$/spring-boot_security-demo.iml" />
     </modules>
   </component>
 </project>
