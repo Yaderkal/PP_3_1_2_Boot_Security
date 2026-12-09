@@ -3,6 +3,7 @@ package web.service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import web.Dto.UserDto;
 import web.model.Role;
 import web.model.User;
 import web.repository.UserRepository;
@@ -84,4 +85,5 @@ public class UserServiceImpl implements UserService {
     public Optional<User> findByMail(String mail) {
         return userRepository.findByMail(mail);
     }
+
 }
