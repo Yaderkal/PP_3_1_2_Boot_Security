@@ -17,6 +17,7 @@ import web.Dto.UserRequest;
 import web.model.Role;
 import web.model.User;
 import web.repository.RoleRepository;
+import web.service.RoleService;
 import web.service.UserService;
 
 import java.util.HashSet;
@@ -28,10 +29,10 @@ import java.util.Set;
 public class AdminController {
 
     private final UserService userService;
-    private final RoleRepository roleRepository;
+    private final RoleService roleService;
 
-    public AdminController(RoleRepository roleRepository, UserService userService) {
-        this.roleRepository = roleRepository;
+    public AdminController(RoleService roleService, UserService userService) {
+        this.roleService = roleService;
         this.userService = userService;
     }
 
@@ -45,7 +46,7 @@ public class AdminController {
 
     @GetMapping("/roles")
     public List<RoleDto> getAllRoles() {
-        return roleRepository.findAll().stream()
+        return roleService.findAll().stream()
                 .map(RoleDto::from)
                 .toList();
     }
@@ -62,7 +63,7 @@ public class AdminController {
 
     @PostMapping("/users")
     public ResponseEntity<UserDto> createUser(@RequestBody UserRequest request) {
-        Set<Role> roles = new HashSet<>(roleRepository.findAllById(request.roleIds()));
+        Set<Role> roles = new HashSet<>(roleService.findAllById(request.roleIds()));
         userService.saveUser(request.name(), request.middleName(), request.surName(),
                 request.mail(), request.password(), roles);
         User saved = userService.getAllUsers().stream()
@@ -76,7 +77,7 @@ public class AdminController {
     @PutMapping("/users/{id}")
     public ResponseEntity<UserDto> updateUser(@PathVariable Long id,
                                               @RequestBody UserRequest request) {
-        Set<Role> roles = new HashSet<>(roleRepository.findAllById(request.roleIds()));
+        Set<Role> roles = new HashSet<>(roleService.findAllById(request.roleIds()));
         userService.updateUser(id, request.name(), request.middleName(),
                 request.surName(), request.mail(), request.password(), roles);
         User updated = userService.getUserById(id);

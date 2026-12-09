@@ -1,27 +1,20 @@
 package web.service;
 
-import org.springframework.stereotype.Service;
 import web.model.Role;
-import web.repository.RoleRepository;
+import web.model.User;
 
-@Service
-public class RoleService {
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
-    private final RoleRepository roleRepository;
+public interface RoleService {
 
-    public RoleService(RoleRepository roleRepository) {
-        this.roleRepository = roleRepository;
-    }
+    Role createRole(String name);
 
-    private void createRoleIfNotExists(String name) {
-        roleRepository.findByName(name)
-                .orElseGet(() -> roleRepository.save(new Role(null, name)));
-    }
+    Optional<Role> findByName(String name);
 
-    public Role createRole(String name) {
-        if (roleRepository.findByName(name).isPresent()) {
-            throw new IllegalArgumentException("Role already exists: " + name);
-        }
-        return roleRepository.save(new Role(null, name));
-    }
+    List<Role> findAllById(Set<Long> ids);
+
+    List<Role> findAll();
+
 }
